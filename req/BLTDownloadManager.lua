@@ -252,13 +252,16 @@ function BLTDownloadManager:clbk_download_finished(data, http_id, request_info)
 			return
 		end
 
-		-- Remove old installation, unless we're installing a mod (via dependencies)
+		-- Move old installation to trash path, unless we're installing a mod (via dependencies)
+		-- Moving instead of deleting works better for dll mods
 		if not download.update:IsInstall() then
 			wait()
 			if file.DirectoryExists(install_path) then
 				BLT:Log(LogLevel.INFO, string.format("[Downloads] Removing old installation of '%s'...", download_name))
-				if not io.remove_directory_and_files(install_path) then
-					BLT:Log(LogLevel.ERROR, string.format("[Downloads] Failed to delete old installation of '%s'", download_name))
+				local mod_uuid = download.update:GetInstallFolder() .. "-" .. os.time()
+				local trash_path = Application:nice_path(BLTModManager.Constants:TrashDirectory() .. mod_uuid)
+				if not file.MoveDirectory(install_path, trash_path) then
+					BLT:Log(LogLevel.ERROR, string.format("[Downloads] Failed to remove old installation of '%s'", download_name))
 					download.state = "failed"
 					cleanup()
 					return
@@ -308,6 +311,21 @@ function BLTDownloadManager:flush_complete_downloads()
 			-- Remove the pending download
 			local _, idx = self:get_pending_download(download.update)
 			table.remove(self._pending_downloads, idx)
+		end
+	end
+end
+
+function BLTDownloadManager:CleanTrash()
+	local trash = BLTModManager.Constants:TrashDirectory()
+
+	if not file.DirectoryExists(trash) then
+		BLT:Log(LogLevel.ERROR, "[Downloads] Trash path not found when cleaning")
+		return
+	end
+
+	for _, path in pairs(file.GetDirectories(trash)) do
+		if not io.remove_directory_and_files(trash .. path) then
+			BLT:Log(LogLevel.ERROR, string.format("[Downloads] Failed to delete from trash '%s'", path))
 		end
 	end
 end

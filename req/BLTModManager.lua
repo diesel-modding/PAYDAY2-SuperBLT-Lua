@@ -357,6 +357,10 @@ function BLTModManager.Constants:DownloadsDirectory()
 	return self["mods_directory"] .. self["downloads_directory"]
 end
 
+function BLTModManager.Constants:TrashDirectory()
+	return self:DownloadsDirectory() .. "trash/"
+end
+
 function BLTModManager.Constants:LogsDirectory()
 	return self["mods_directory"] .. self["logs_directory"]
 end
