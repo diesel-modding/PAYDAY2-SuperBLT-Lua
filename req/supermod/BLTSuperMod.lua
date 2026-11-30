@@ -207,7 +207,9 @@ function BLTSuperMod:_add_native_modules(xml, parent_scope)
 end
 
 function BLTSuperMod:_add_native_module(tag, scope)
+	self._mod.raw_data.needs_restart = self._mod.raw_data.needs_restart == nil and true or self._mod.raw_data.needs_restart
 	self._mod.raw_data.native_modules = self._mod.raw_data.native_modules or {}
+
 	table.insert(self._mod.raw_data.native_modules, scope)
 end
 

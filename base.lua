@@ -120,11 +120,13 @@ function BLT:Setup()
 
 	-- Create the required base directories, if necessary
 	self:CheckDirectory(BLTModManager.Constants:DownloadsDirectory())
+	self:CheckDirectory(BLTModManager.Constants:TrashDirectory())
 	self:CheckDirectory(BLTModManager.Constants:LogsDirectory())
 	self:CheckDirectory(BLTModManager.Constants:SavesDirectory())
 
 	-- Initialization functions
 	self.Logs:CleanLogs()
+	self.Downloads:CleanTrash()
 	self.Mods:SetModsList(self:ProcessModsList(self:FindMods()))
 
 	-- Some backwards compatibility for v1 mods
