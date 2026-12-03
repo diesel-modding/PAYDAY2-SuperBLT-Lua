@@ -26,6 +26,9 @@
 --   0.9.10 Fix to array encoding / decoding to correctly manage nil/null values in arrays.
 --
 -- MODIFICATIONS:
+--   2026-12-02, Dom:
+--     Improved json.decode speed by calling second assert when it is true
+--     (String concat is expensive and cause noticeable delays decoding very large text)
 --   2019-12-23, dorentuz:
 --     Fixed and improved comment decoding; both single and multi-line comments are allowed.
 --     Arrays and objects may have a single trailing comma.
@@ -129,7 +132,9 @@ function json.decode(s, startPos)
   end
   assert(type(s) == "string", 'decode attempt on unsupported type ' .. type(s))
   startPos = decode_scanCommentWhitespace(s,startPos or 1)
-  assert(startPos<=string.len(s), 'Unterminated JSON encoded object found at position ' .. startPos .. ' in string:\n'..s)
+  if startPos > string.len(s) then -- Only assert when provided JSON data are not terminated right (string concat is expensive)
+    assert(false, 'Unterminated JSON encoded object found at position ' .. startPos .. ' in string:\n'..s)
+  end
   local curChar = string.sub(s,startPos,startPos)
   -- Object
   if curChar=='{' then
