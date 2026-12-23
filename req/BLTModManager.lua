@@ -13,6 +13,17 @@ function BLTModManager:Mods()
 	return self.mods
 end
 
+---Returns the mod with the given mod path
+---@param path string @The mod path of the mod
+---@return BLTMod? @The mod instance, or `nil` if not found
+function BLTModManager:GetModByPath(path)
+	for _, mod in pairs(self:Mods()) do
+		if mod:GetPath() == path then
+			return mod
+		end
+	end
+end
+
 ---Returns the mod with the given name
 ---@param name string @The name of the mod
 ---@return BLTMod? @The mod instance, or `nil` if not found
@@ -34,6 +45,7 @@ function BLTModManager:GetMod(id)
 		end
 	end
 end
+
 
 ---Returns the mod of which the given file is a part of
 ---@param file string @The path (relative to payday2_win32_release.exe) of the file
@@ -58,8 +70,10 @@ function BLTModManager:AddMod(directory, mod_path)
 	else
 		BLT:Log(LogLevel.WARN, string.format("[BLT] Could not read or find a valid mod definition in %s", mod_path))
 	end
+end
 
-
+function BLTModManager:RemoveMod(mod)
+	table.delete(self:Mods(), mod)
 end
 
 ---@param mods_list BLTMod[]

@@ -163,3 +163,10 @@ Hooks:PostHook(ModWorkshopManager,  "_on_mod_install_done", "blt_on_mod_install_
 	    BLT.Mods:AddMod(mod_id, BLTModManager.Constants.mws_mods_directory .. mod_id .. "/")
     end
 end)
+
+Hooks:PostHook(ModWorkshopManager,  "remove_mod", "blt_remove_mod", function(self, mod_id)
+    local mod = BLT.Mods:GetModByPath(BLTModManager.Constants.mws_mods_directory .. mod_id .. "/")
+    if mod then
+        BLT.Mods:RemoveMod(mod)
+    end
+end)
