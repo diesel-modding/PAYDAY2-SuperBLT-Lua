@@ -28,6 +28,13 @@ end
 -- * Note the path and extention arguments are in the opposite order to create_entry
 function BLTAssetManager:CreateEntry(path, ext, file, options)
 	local ext_key = ext:key()
+
+	local user_folder = BLTModManager.Constants.user_folder
+
+	if file:begins(user_folder) then
+		file = file:gsub(user_folder, "")
+	end
+
 	self._created_entries[ext_key] = self._created_entries[ext_key] or {}
 	self._created_entries[ext_key][path:key()] = file
 
