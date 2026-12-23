@@ -46,6 +46,22 @@ function BLTModManager:GetModOwnerOfFile(file)
 	end
 end
 
+function BLTModManager:AddMod(directory, mod_path)
+	local new_mod, valid = BLTMod:new(directory, nil, mod_path)
+
+	if valid then
+		local mods = self:Mods()
+		table.insert(mods, new_mod)
+		table.sort(mods, function(a, b)
+			return a:GetPriority() > b:GetPriority()
+		end)
+	else
+		BLT:Log(LogLevel.WARN, string.format("[BLT] Could not read or find a valid mod definition in %s", mod_path))
+	end
+
+
+end
+
 ---@param mods_list BLTMod[]
 function BLTModManager:SetModsList(mods_list)
 	self.mods = mods_list
@@ -322,9 +338,12 @@ end)
 --------------------------------------------------------------------------------
 -- Constants
 --------------------------------------------------------------------------------
+local user_folder = os.getenv("LOCALAPPDATA"):gsub("\\", "/").."/PAYDAY 2/"
 
 BLTModManager.Constants = BLTModManager.Constants or {
 	["mods_directory"] = "mods/",
+	["mws_mods_directory"] = user_folder.."modworkshop_mods/",
+	["user_folder"] = user_folder,
 	["lua_base_directory"] = "base/",
 	["downloads_directory"] = "downloads/",
 	["logs_directory"] = "logs/",

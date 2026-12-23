@@ -130,4 +130,12 @@
 	"blt_restart_required_desc" : "One or more mods require a full game restart to work correctly!",
 	"blt_restart_required_details" : "The following mod(s) require a full game restart to work correctly:\n$mods\n\nContinuing to play without restarting could cause crashes!\nDo you want to close the game now?"
 
+
+	"blt_mws_dep_install_with_deps": "Install with Depdenencies",
+	"blt_mws_dep_install_without_deps": "Install without Depdenencies",
+	"blt_mws_dep_abort": "Don't Install",
+	"blt_mws_dep_desc": "The mod $MOD; contains the following dependencies that SuperBLT couldn't verify whether they are installed:\n$MODS;\nDo you want to install them before installing this mod?"
+	"blt_mws_dep_offsite": "The mod has the following non-optional depdenencies outside of ModWorkshop:\n$MODS;",
+	"blt_mws_already_installed": "The mod $MOD; is already installed on SBLT, are you sure you want to install through the mod browser?",
+	"blt_mws_failed_to_fetch_details": "Could not fetch mod details (Mod ID $MOD_ID;). You may force download this if you know what you are doing, proceed?"
 }

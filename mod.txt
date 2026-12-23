@@ -136,6 +136,16 @@
 		{
 			"hook_id": "lib/units/beings/player/playermovement",
 			"script_path": "req/xaudio/XAudioMovement.lua"
+		},
+
+		{
+			"hook_id": "lib/managers/menu/pages/ModWorkshopBaseModsPage",
+			"script_path": "lua/ModWorkshopBaseModsPage.lua"
+		},
+
+		{
+			"hook_id": "lib/managers/ModWorkshopManager",
+			"script_path": "lua/ModWorkshopManager.lua"
 		}
 	]
 }

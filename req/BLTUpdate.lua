@@ -10,6 +10,7 @@ BLTUpdate.providers = {
 		meta = "https://api.modworkshop.net/mods/%s/version",
 		download = "https://api.modworkshop.net/mods/%s/download",
 		patchnotes = "https://modworkshop.net/mod/%s?tab=changelog",
+		mod_details = "https://api.modworkshop.net/mods/%s",
 		clbk_func = "clbk_got_update_data_version"
 	},
 	meta_file = {

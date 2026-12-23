@@ -209,23 +209,19 @@ end
 function BLT:FindMods()
 	-- Get all folders in mods directory
 	local mods_list = {}
-	local mods_directory = BLTModManager.Constants.mods_directory
-	local folders = file.GetDirectories(mods_directory)
 
-	-- If we didn't get any folders then return an empty mods list
-	if not folders then
-		return {}
-	end
-
-	for _, directory in pairs(folders) do
-		if not self.Mods:IsExcludedDirectory(directory) then
-			-- Attempt to create a BLT mod from the mod path
-			local mod_path = mods_directory .. directory .. "/"
-			local new_mod, valid = BLTMod:new(directory, nil, mod_path)
-			if valid then
-				table.insert(mods_list, new_mod)
-			else
-				self:Log(LogLevel.WARN, string.format("[BLT] Could not read or find a valid mod definition in %s", mod_path))
+	for _, mods_dir in pairs({ BLTModManager.Constants.mods_directory, BLTModManager.Constants.mws_mods_directory }) do
+		local folders = file.GetDirectories(mods_dir)
+		for _, directory in pairs(folders) do
+			if not self.Mods:IsExcludedDirectory(directory) then
+				-- Attempt to create a BLT mod from the mod path
+				local mod_path = mods_dir .. directory .. "/"
+				local new_mod, valid = BLTMod:new(directory, nil, mod_path)
+				if valid then
+					table.insert(mods_list, new_mod)
+				else
+					self:Log(LogLevel.WARN, string.format("[BLT] Could not read or find a valid mod definition in %s", mod_path))
+				end
 			end
 		end
 	end
